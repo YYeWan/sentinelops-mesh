@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelOps Mesh — Autonomous Multi-Agent Release &amp; Incident Orchestrator</title>
+  <meta name="description" content="Production-grade event-sourced multi-agent orchestration engine with live GitHub/OSV.dev telemetry, circuit breakers, fault-injection lab, critic revision loops, and time-travel replay.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>SentinelOps Mesh</h1>
+          <p class="subtitle">Autonomous Multi-Agent Release Readiness &amp; Incident Orchestration Control Plane</p>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <span id="mode-badge" class="pill pill-accent">Hybrid Deterministic (Zero Key)</span>
+        <span id="chain-badge" class="pill pill-muted">Hash Chain: Idle</span>
+        <a class="pill pill-link" href="https://github.com/YYeWan/sentinelops-mesh" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel mission-panel">
+      <div class="panel-head">
+        <h2>1. Mission &amp; Chaos Configuration</h2>
+        <div class="preset-row" aria-label="Quick mission presets">
+          <span class="label-sm">Presets:</span>
+          <button type="button" class="chip" data-preset="express-vuln">Express + Vulnerable Lodash</button>
+          <button type="button" class="chip" data-preset="fastapi-vuln">FastAPI + PyPI urllib3 CVEs</button>
+          <button type="button" class="chip" data-preset="clean-release">Clean Production Cutover</button>
+          <button type="button" class="chip chip-warn" data-preset="chaos-drill">Chaos Fault-Recovery Drill</button>
+        </div>
+      </div>
+
+      <form id="mission-form" class="mission-grid">
+        <label>
+          <span>GitHub Repository (live REST v3)</span>
+          <input id="in-repo" type="text" value="expressjs/express" placeholder="owner/repo" required>
+        </label>
+        <label class="span-2">
+          <span>Target Packages (live npm / PyPI + OSV.dev)</span>
+          <input id="in-pkgs" type="text" value="npm:lodash@4.17.20, npm:express" placeholder="npm:lodash@4.17.20, PyPI:urllib3@1.26.4" required>
+        </label>
+        <label>
+          <span>Environment</span>
+          <select id="in-env">
+            <option value="production" selected>production</option>
+            <option value="canary">canary</option>
+            <option value="staging">staging</option>
+          </select>
+        </label>
+        <label>
+          <span>SLO Target (%)</span>
+          <input id="in-slo" type="number" step="0.01" min="90" max="99.999" value="99.9">
+        </label>
+        <label>
+          <span>Current Error Rate (%)</span>
+          <input id="in-err" type="number" step="0.01" min="0" max="100" value="0.08">
+        </label>
+        <label>
+          <span>Change Blast Size</span>
+          <select id="in-size">
+            <option value="small">small</option>
+            <option value="medium" selected>medium</option>
+            <option value="large">large</option>
+          </select>
+        </label>
+
+        <div class="fault-box span-3">
+          <div class="fault-title">Fault-Injection Lab (Test Retries, Circuit Breakers &amp; Autonomous Critic Revision Loop Live)</div>
+          <div class="fault-checks">
+            <label class="check-item"><input type="checkbox" id="flt-gh-transient"> Transient GitHub 502 (Attempt 1 → Auto Retry)</label>
+            <label class="check-item"><input type="checkbox" id="flt-gh-503"> Sustained GitHub 503 (Trip Circuit Breaker → Critic Recovery)</label>
+            <label class="check-item"><input type="checkbox" id="flt-osv-timeout"> OSV.dev Timeout (Degraded Fallback → Critic Recovery)</label>
+          </div>
+        </div>
+
+        <details class="byok-drawer span-3">
+          <summary>Optional: Live BYOK LLM Reasoning &amp; GitHub Token (stays in browser memory only)</summary>
+          <div class="byok-grid">
+            <label><span>OpenAI-Compatible Base URL</span><input id="in-llm-url" type="url" value="https://openrouter.ai/api/v1"></label>
+            <label><span>Model ID</span><input id="in-llm-model" type="text" value="openai/gpt-4o-mini"></label>
+            <label><span>API Key (optional)</span><input id="in-llm-key" type="password" placeholder="sk-or-... (leave blank for zero-key mode)"></label>
+            <label><span>GitHub PAT (optional, raises 60/hr limit)</span><input id="in-gh-token" type="password" placeholder="ghp_... (optional)"></label>
+          </div>
+        </details>
+
+        <div class="actions-bar span-3">
+          <button type="submit" id="btn-launch" class="btn-primary">Launch Multi-Agent Mesh</button>
+          <button type="button" id="btn-reset-breakers" class="btn-secondary">Reset Circuit Breakers</button>
+          <span id="run-status" class="status-text" role="status">Ready. Click "Launch Multi-Agent Mesh" to run live GitHub + OSV.dev agents.</span>
+        </div>
+      </form>
+    </section>
+
+    <div class="split-2">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>2. Live Multi-Agent DAG Topology</h2>
+          <div id="breaker-pills" class="pill-row"></div>
+        </div>
+        <div id="dag-canvas" class="dag-canvas" aria-label="Multi-agent DAG visualization"></div>
+        <div class="replay-bar">
+          <div class="replay-head">
+            <strong>Time-Travel Checkpoint Scrubber</strong>
+            <span id="replay-label" class="muted">No checkpoints yet</span>
+          </div>
+          <input id="replay-slider" type="range" min="0" max="0" value="0" disabled>
+          <div class="replay-actions">
+            <button type="button" id="btn-verify-chain" class="btn-sm" disabled>Verify SHA-256 Chain</button>
+            <button type="button" id="btn-export-bundle" class="btn-sm" disabled>Export Checkpoint JSON</button>
+            <button type="button" id="btn-copy-runbook" class="btn-sm" disabled>Copy Markdown Runbook</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>3. Hash-Chained Execution Stream</h2>
+          <span id="telemetry-line" class="muted">0 steps · 0 tool calls</span>
+        </div>
+        <ol id="event-stream" class="event-stream">
+          <li class="muted">Events stream here in real time as Planner, Parallel Collectors, Adversarial Critic, and Release Commander execute.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>4. Converged Release Readiness Dossier &amp; Evidence Receipts</h2>
+        <span id="dossier-hash" class="mono muted">SHA-256: —</span>
+      </div>
+      <div id="dossier-root" class="dossier-empty">
+        Run any mission above to inspect live GitHub commit forensics, live OSV.dev CVE advisories, policy-as-code gates, adversarial critic verification, and copy-pasteable remediation commands.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    SentinelOps Mesh · Zero-Backend Browser + Node.js Multi-Agent Orchestration Engine · Shared ESM Kernel (`src/engine/*`) · MIT License
+  </footer>
+
+  <script type="module" src="src/web/app.js"></script>
+</body>
+</html>

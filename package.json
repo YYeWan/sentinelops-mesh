@@ -1,0 +1,14 @@
+{
+  "name": "sentinelops-mesh",
+  "version": "1.0.0",
+  "description": "Autonomous Multi-Agent Incident & Release Readiness Orchestration Engine (Zyrelyx Global AI Hackathon)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "audit": "node src/cli.js audit --repo expressjs/express --pkg npm:lodash@4.17.20 --env production"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}
